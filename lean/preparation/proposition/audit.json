@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A constant unit vector qualifies and the zero vector is excluded by the equality to one, including at the signal (1,1).",
+      "clause": "polynomial-state",
+      "conclusion": "The sum of the three squared coordinate norms equals one exactly when the Euclidean norm of the evaluated state is one.",
+      "definitions": "Three coordinates are indexed by Fin 3, and MvPolynomial over Fin 2 represents finite sums with nonnegative exponents in a and b.",
+      "dependencies": "Section 1.1 specifies the unit circle and analytic exponents. Definition 1 gives polynomial vectors and their norm normalization.",
+      "hypotheses": "The polynomial input is normalized on the full product of unit circles. This is the membership condition on g.",
+      "nonvacuity": "The constant polynomial vector with first coordinate one and other coordinates zero satisfies the normalization for every signal.",
+      "quantifiers": "For each input state g, the subtype requires normalization at every pair of complex numbers of modulus one.",
+      "scope_and_credit": "Laneve and Wolf supply the polynomial-state definition. Protocol C specializes the ambient dimension and the number of signal variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent outside the finite support contributes a zero vector. Including such vectors leaves the span and its finrank unchanged.",
+      "clause": "effective-dimension",
+      "conclusion": "The dimension bounds in the conjecture are comparisons with the complex dimension of this coefficient span.",
+      "definitions": "The coefficient vector at an exponent is obtained by taking that coefficient in each coordinate. Effective dimension is the complex finrank of their span.",
+      "dependencies": "Definition 6 identifies the effective dimension by the coefficient vectors. The formal expression uses this direct characterization.",
+      "hypotheses": "One and the same coefficient-span definition is applied to the input, output and each strictly intermediate polynomial state.",
+      "nonvacuity": "A constant unit state has effective dimension one. A state with independent vectors at exponents (0,0) and (1,0) has effective dimension two.",
+      "quantifiers": "For each state, the span ranges over every exponent pair common to its three polynomial coordinates.",
+      "scope_and_credit": "The effective dimension is Laneve and Wolf’s Definition 6 on page 7, used in their Conjecture 8 on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite-product convention includes the empty segment. Its transfer is the identity and its source and output states coincide.",
+      "clause": "segment-and-input",
+      "conclusion": "The target states the conjectured implication for the operator segment paired with that input. A solution proving its negation refutes the positive claim.",
+      "definitions": "The function from Fin m to SU(3) represents a finite sequence of fixed matrices, with printed index i corresponding to Lean index i minus one.",
+      "dependencies": "Protocol C on page 7 defines the allowed signal and processing matrices. Conjecture 8 on page 8 starts at a polynomial state.",
+      "hypotheses": "A normalized polynomial input may already depend on both signals. The effective-dimension premises are imposed after the input is chosen.",
+      "nonvacuity": "Protocol C has constant unit polynomial inputs, and the archived two-step instance uses a normalized input that depends on a.",
+      "quantifiers": "The leading universal quantifiers choose the natural length m, all m special-unitary matrices, and any normalized polynomial input.",
+      "scope_and_credit": "Laneve and Wolf pose the implication for a segment between polynomial states. The archived constant-input restriction is a separate specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j equal to zero the recursion returns the supplied input. The target queries only indices up to m, and the definition also holds its value beyond m.",
+      "clause": "signal-and-prefix-states",
+      "conclusion": "Evaluation commutes with polynomial multiplication and addition. Thus the prefix used for effective dimension evaluates to the displayed state g_j.",
+      "definitions": "The signal multiplies coordinates 1 and 2 by a and b, respectively. The next constant special-unitary matrix then mixes the three coordinates.",
+      "dependencies": "Protocol C gives the diagonal signal and signal-independent processing matrices. Polynomial evaluation sends X 0 and X 1 to a and b.",
+      "hypotheses": "At recursion index j less than m, applying A at Lean index j implements printed step j plus one on the previous polynomial vector.",
+      "nonvacuity": "With one step, the recursion applies the signal exactly once before A_1. This makes the order visible even at the first nonempty prefix.",
+      "quantifiers": "For each j from zero through m, the recursion describes the prefix of that many signal and processing pairs.",
+      "scope_and_credit": "The recursion expresses the pair order of Laneve and Wolf’s Protocol C using the polynomial coordinates in Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-step transfer is the identity, and the zero-step polynomial state is the input. The target uses this convention at m equal to zero.",
+      "clause": "transfer-norm-and-empty-product",
+      "conclusion": "The transfer at step m is the full product in the action conclusion. Stage normalization follows mathematically from the unitary factors.",
+      "definitions": "The transfer recursion starts at the identity and left-multiplies by A followed on its right by diag(1,a,b) at each step.",
+      "dependencies": "The symbolic and evaluated recursions use the same list and the same rightmost-first order. The norm claim uses the standard complex Euclidean norm.",
+      "hypotheses": "On the torus each diagonal entry has modulus one and every processing matrix is special unitary. These facts make each factor unitary.",
+      "nonvacuity": "The torus contains (1,1), where the signal matrix is the identity. Every allowed sequence has an evaluated transfer there.",
+      "quantifiers": "The evaluated transfer is defined for complex a and b. The norm-preservation claim applies to both variables on the unit circle.",
+      "scope_and_credit": "This elaborates the product in Conjecture 8 and the unitary factors of Protocol C. The empty product is the standard extension to length zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities admit endpoint dimensions one and two. A normalized output has positive effective dimension since each step is unitary.",
+      "clause": "endpoint-dimensions",
+      "conclusion": "The monomial-action implication applies whenever both endpoint bounds and the separate strict-intermediate premise hold.",
+      "definitions": "The input is g.val and the output is stage A g.val m. Evaluating the latter applies the full transfer to the input.",
+      "dependencies": "The endpoint tests depend on Definition 6 and on the stage at index m, which has the same length as the evaluated transfer.",
+      "hypotheses": "The input and output must each have effective dimension at most two. These are separate premises using the same bound.",
+      "nonvacuity": "The fixed upstream result applies the claim to a protocol whose two endpoints have effective dimension two.",
+      "quantifiers": "For the chosen A and g, both endpoint implications precede the quantification of the conclusion witnesses.",
+      "scope_and_credit": "The two endpoint bounds are printed in Conjecture 8, where the output is gamma and the input is gamma prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are excluded. For length zero or one the premise has an empty index range, and for length two only stage one is tested.",
+      "clause": "strict-intermediate-dimensions",
+      "conclusion": "The associated implication yields a fixed-subspace action for the full transfer whenever this condition and the two endpoint bounds hold.",
+      "definitions": "An intermediate state is the polynomial state after j complete pairs. A signal-independent unitary preserves the coefficient-span dimension.",
+      "dependencies": "The stage recursion and Definition 6 determine the dimension at each prefix. The strict guards implement the printed word intermediate.",
+      "hypotheses": "Each strict intermediate has effective dimension greater than two, which in the three-dimensional ambient space means dimension three.",
+      "nonvacuity": "The archived length-two protocol has a genuine strict intermediate of effective dimension three, as used by the fixed upstream declaration.",
+      "quantifiers": "The premise quantifies universally over natural-number stage indices j satisfying both strict inequalities 0 < j and j < m.",
+      "scope_and_credit": "Laneve and Wolf’s Conjecture 8 gives the strict bound on every intermediate state. The archival counterexample exercises this premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient space bounds d above by three. The conclusion may therefore use either a plane or the full space.",
+      "clause": "fixed-subspaces-and-isometry",
+      "conclusion": "H has complex finrank at least two. A linear equivalence between H and H prime ensures equality of their complex dimensions.",
+      "definitions": "The two complex submodules lie in three-dimensional Euclidean space, and their complex linear isometric equivalence is surjective onto H prime.",
+      "dependencies": "The finite-dimensional submodule interpretation supplies the two spaces. Their orthonormal coordinates and the monomial action are stated in adjacent clauses.",
+      "hypotheses": "The input, output and strict-intermediate dimension conditions are the premises for existence of these simultaneous witnesses.",
+      "nonvacuity": "For an empty transfer, a coordinate plane with H prime equal to H and U the identity yields witnesses with dimension two.",
+      "quantifiers": "After the segment and input have been fixed, the conclusion chooses both subspaces and U before the signal and vector quantifiers.",
+      "scope_and_credit": "The pair H to H prime and the lower bound on its dimension come from Conjecture 8. No prescribed endpoint coefficient span appears in that printed clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source and target spaces may coincide. The expression still allows two orthonormal coordinate bases and works at d equal to two or three.",
+      "clause": "special-unitary-coordinates",
+      "conclusion": "The equality U(e(y)) equals e prime applied to M y means that M is the special-unitary coordinate matrix of U.",
+      "definitions": "The coordinate identifications e and e prime are linear isometric equivalences from the same Euclidean space of dimension d to H and H prime.",
+      "dependencies": "The printed U in SU(d) is interpreted in orthonormal bases of the two spaces. Matrix.toEuclideanLin applies the matrix in those coordinates.",
+      "hypotheses": "The dimension d is the complex finrank of H. The separate isometric coordinates induce the standard Hermitian structures in both subspaces.",
+      "nonvacuity": "With H prime equal to H and U the identity, choosing the same coordinates on both sides and the identity matrix verifies the coordinate obligation.",
+      "quantifiers": "For the fixed U, there exist two orthonormal coordinate identifications and a single SU(d) matrix that represent U on every coordinate vector.",
+      "scope_and_credit": "The frozen target explicitly records the printed SU(d) condition. The TrureTuring claim permits an arbitrary fixed isometry, and its negation refutes this form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero exponents are allowed. At (1,1) the monomial is one, so the restriction of the transfer at that signal gives the fixed U.",
+      "clause": "monomial-and-universal-action",
+      "conclusion": "The full transfer sends x to that monomial scalar times U x as an equality in ambient three-dimensional Euclidean space.",
+      "definitions": "Natural exponents give the scalar a to the k times b to the h, applied to the image of x under the fixed isometry.",
+      "dependencies": "The action uses the evaluated step-m transfer, the ambient inclusions of the submodules and scalar multiplication over the complex numbers.",
+      "hypotheses": "Both complex signal variables are restricted by separate unit-modulus equations, and x ranges over the entire source subspace.",
+      "nonvacuity": "The source subspace has dimension at least two, so the condition tests nonzero vectors in addition to the zero vector.",
+      "quantifiers": "Both exponents and the isometry are chosen once for the segment and input, before quantification over every torus pair and every x in H.",
+      "scope_and_credit": "Conjecture 8 asserts this action as a positive implication. The fixed TrureTuring declaration refutes the corresponding isometry claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c8f3c4db84c6c18c2c11553d6107340a477ed7828224a27ed3a399ac13b548f",
+  "repository": "lean4human/L4H-20261210-003729-32B8-LaneveWolfQSPDimensionCollapse",
+  "reviewer_operation": "site-review-nswyNc786WvbC3c7hvXr-TyYImMudzIAQm7SkVUI8CE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Conjecture 8 in arXiv:2407.20823v2, section 4.1, page 8, against the frozen README and Target.lean, using Definition 1 on page 3 and Protocol C and Definition 6 on page 7. The clauses account for normalization, coefficient-span dimension, signal and processing order, both endpoint bounds, every strict intermediate index, shared dimension and special-unitary coordinates, and the fixed monomial action on the full torus and source subspace. The related Conjecture 7 and the archived constant-input restriction have separate scope. The target registers the positive conjecture, with the later refutation supplied as a separate proof artifact.",
+  "source_digest": "c1893b5b98a570aaa1afb5603525e9f1a46a6d97b2d1e8ae85c49b8ca5203d15",
+  "target_id": "proposition"
+}

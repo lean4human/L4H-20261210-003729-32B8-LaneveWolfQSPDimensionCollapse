@@ -24,6 +24,30 @@
           "value": "此猜想问，有效维数回落至二是否迫使协议在某个固定子空间上具有单项式作用。作者拟用这一作用把暂时升至三维的片段替换成始终保持有效维数不超过二的片段。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-step case has identity transfer. For lengths zero and one the strict-intermediate range is empty. The exponents are natural numbers and may vanish, and the output subspace has dimension two or three.",
+        "correspondence": {
+          "conclusion": "The witnesses are two fixed equal-dimensional complex subspaces of dimension at least two, a fixed surjective linear isometry with special-unitary coordinates and two natural exponents. The equation holds on the full signal torus and the entire source subspace.",
+          "correspondence": "The stage recursion computes the coefficient vector state after each pair. The evaluated transfer uses the same order, and the isometric coordinates express the special unitary action between the two subspaces.",
+          "definitions": "Definitions 1 and 6 and Protocol C supply the unit-norm polynomial vectors, coefficient-span dimension, diagonal signal and special-unitary processing matrices.",
+          "hypotheses": "The universally chosen segment and normalized input satisfy both endpoint bounds and the dimension bound at every strict prefix of the segment.",
+          "reviewer": "site-review-nswyNc786WvbC3c7hvXr-TyYImMudzIAQm7SkVUI8CE",
+          "scope": "This is the positive proposition for printed Conjecture 8. Conjecture 7 is the goal discussed on pages 8–9, and the constant-input variant is a restriction recorded separately in the archive.",
+          "source_statement": "Conjecture 8 on page 8 asks about the action of a Protocol C segment between polynomial states of effective dimension at most two, with every strict intermediate state of effective dimension greater than two."
+        },
+        "dependencies": "The target uses only Mathlib polynomial evaluation, coefficient spans and finite-dimensional complex linear algebra. The disproof adapter uses the separate pinned TrureTuring result.",
+        "domains": "The signals are two complex numbers of unit modulus. States are three analytic polynomial coordinates, and all spaces, coefficient spans, matrices and linear maps are over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "de2ae7d327f374984fd2aa16763246da1095cfbca17ff9d55070d5cbdc1f182a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c8f3c4db84c6c18c2c11553d6107340a477ed7828224a27ed3a399ac13b548f"
+        },
+        "nonvacuity": "The paper gives an example of an excursion through effective dimension three. The fixed later declaration uses a segment of length two with endpoint dimensions two and strict-intermediate dimension three.",
+        "preparer": "site-publication-01cf9a153619b74bebd2d579ad68cdee8df78b73",
+        "reviewer": "site-review-nswyNc786WvbC3c7hvXr-TyYImMudzIAQm7SkVUI8CE",
+        "source_sha256": "c1893b5b98a570aaa1afb5603525e9f1a46a6d97b2d1e8ae85c49b8ca5203d15",
+        "target_digest": "a60863b16c0ab6cd5887e21984c9fa4199038e515a7c1f1b95dc83cd726316cb"
+      },
       "source": {
         "authors": [
           "Lorenzo Laneve",
@@ -35,7 +59,7 @@
         "revision": "01cf9a153619b74bebd2d579ad68cdee8df78b73",
         "sha256": "c1893b5b98a570aaa1afb5603525e9f1a46a6d97b2d1e8ae85c49b8ca5203d15"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a60863b16c0ab6cd5887e21984c9fa4199038e515a7c1f1b95dc83cd726316cb"
     }
   }

@@ -24,6 +24,30 @@
           "value": "此猜想问，有效维数回落至二是否迫使协议在某个固定子空间上具有单项式作用。作者拟用这一作用把暂时升至三维的片段替换成始终保持有效维数不超过二的片段。"
         }
       },
+      "review": {
+        "boundary_cases": "Effective dimension one is allowed at the endpoints, with equal endpoint and interior conventions in both languages. Zero exponents are allowed. An empty product is the identity, and the strict interior index condition is vacuous at lengths zero and one.",
+        "correspondence": {
+          "conclusion": "There exist fixed complex subspaces of equal dimension at least two, a fixed linear isometry equivalence with special unitary coordinates and nonnegative exponents. The monomial action identity holds for every torus pair and every source vector.",
+          "correspondence": "wishpool_target_prop orders the universal segment and input, three dimension premises, existential witnesses and universal action as in the printed Conjecture 8. The polynomial recursion and evaluated transfer give the same ordered sequence.",
+          "definitions": "Three components in the analytic polynomial ring are normalized on the two-variable unit torus. Effective dimension is the complex span dimension of their vector coefficients. The signal and fixed processing matrices are multiplied in the indicated order.",
+          "hypotheses": "Input and output effective dimensions are at most two, and every state strictly between the endpoints has effective dimension greater than two.",
+          "reviewer": "site-review-cumMrIBaTEfWZpjljTIrJ8_6bddT_mKeNAdMHm0-iA0",
+          "scope": "The registered proposition is Conjecture 8 for arbitrary polynomial input states to the indicated Protocol C segment. Conjecture 7 and the later research questions are distinct source coordinates.",
+          "source_statement": "arXiv:2407.20823v2, Section 4.1, printed page 8, Conjecture 8. Its analytic conventions are in Section 1.1 and Definition 1, with Protocol C and Definition 6 on page 7."
+        },
+        "dependencies": "The statement uses Mathlib polynomial, finite rank, special unitary matrix and Euclidean isometry definitions. The frozen repair adds the noncomputable declaration modifier to effDim. The solution imports the fixed TrureTuring module at its declared revision.",
+        "domains": "The signal domain is the product of two complex unit circles. Polynomial coefficients and subspaces are complex, the ambient space has three coordinates, and indices and monomial exponents are natural numbers.",
+        "evidence": {
+          "audit_sha256": "22e2edd91796aa77a26ac19cc5c1fce0355ec6444a63ed7acf3e19e5d3644323",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3d5fc04536c69ea08754acad2e4f44bb222725fa372fe55d85195da259f55254"
+        },
+        "nonvacuity": "The fixed upstream result instantiates the three dimension premises by a normalized input and a two-pair segment whose effective dimensions are two, three and two. The geometric witnesses are then required to act on a nonzero subspace of dimension at least two.",
+        "preparer": "site-publication-7467d1b7f720e91a89b357ed8b9deb5170415f89",
+        "reviewer": "site-review-cumMrIBaTEfWZpjljTIrJ8_6bddT_mKeNAdMHm0-iA0",
+        "source_sha256": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a",
+        "target_digest": "b4027e2ddd491fc20f92ea608bb1a6d27db83e0589a36390c11a5363b76bd93c"
+      },
       "source": {
         "authors": [
           "Lorenzo Laneve",
@@ -35,7 +59,7 @@
         "revision": "7467d1b7f720e91a89b357ed8b9deb5170415f89",
         "sha256": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4027e2ddd491fc20f92ea608bb1a6d27db83e0589a36390c11a5363b76bd93c"
     }
   }

@@ -14,7 +14,7 @@ def LaneveWolfQSP.PolyState := {g : Fin 3 → MvPolynomial (Fin 2) ℂ //
     ∑ i, ‖eval ![a, b] (g i)‖ ^ 2 = 1}
 
 /-- Dimension of the complex span of the coefficient vectors. -/
-def LaneveWolfQSP.effDim (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ :=
+noncomputable def LaneveWolfQSP.effDim (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ :=
   Module.finrank ℂ (Submodule.span ℂ (Set.range fun s => fun i => (g i).coeff s))
 
 noncomputable def LaneveWolfQSP.signalStep (g : Fin 3 → MvPolynomial (Fin 2) ℂ) :

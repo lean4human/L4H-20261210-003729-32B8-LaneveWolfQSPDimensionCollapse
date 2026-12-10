@@ -17,6 +17,23 @@ Let $\mathbb{T}=\{z\in\mathbb{C}:|z|=1\}$. A polynomial state is a vector $g(a,b
 
 Protocol C uses $\widetilde W(a,b)=\operatorname{diag}(1,a,b)$ and signal-independent processing matrices $A_i\in SU(3)$. The state after $j$ steps is $g_j=A_j\widetilde W\cdots A_1\widetilde Wg_0$. Each step preserves the norm on $\mathbb{T}^2$. The empty product is the identity.
 
+## Source attribution
+
+Authors: Lorenzo Laneve, Stefan Wolf
+
+Location: §4.1, p. 8, Conjecture 8. Its proposed role in Conjecture 7 is discussed on pp. 8–9.
+
+Laneve and Wolf posed Conjecture 8 in §4.1 as a proposed step toward Conjecture 7. The fixed TrureTuring declaration refutes Conjecture 8 using two steps of Protocol C. It rules out a monomial times any fixed linear isometry on a subspace of dimension at least two. A map with a special unitary matrix in orthonormal bases is such an isometry.
+
+Previous manuscript commit: `01cf9a153619b74bebd2d579ad68cdee8df78b73`
+
+## 中文题面
+
+任取协议 C 的有限片段 $T(a,b)=A_m\widetilde W\cdots A_1\widetilde W$ 和输入多项式态 $g_0$。设输入 $g_0$ 与输出 $g_m=Tg_0$ 的有效维数都不超过 $2$，且对每个 $0<j<m$，中间态 $g_j$ 的有效维数都大于 $2$。
+
+是否必存在与信号无关的复子空间 $H,H^\prime\subseteq\mathbb{C}^3$，二者具有相同的维数 $d\ge 2$，以及与信号无关的线性等距同构 $U\colon H\to H^\prime$ 和非负整数 $k,h$，使得 $U$ 在两子空间各选取一组正交归一基后的矩阵属于 $SU(d)$，并满足下式？
+$$ T(a,b)x=a^k b^h Ux \qquad\text{对所有 } (a,b)\in\mathbb{T}^2,\ x\in H\text{ 成立。} $$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

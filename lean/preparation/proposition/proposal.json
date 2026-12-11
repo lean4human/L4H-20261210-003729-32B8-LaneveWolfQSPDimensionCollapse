@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{T}=\\{z\\in\\mathbb{C}:|z|=1\\}$. A polynomial state is a vector $g(a,b)=\\sum_{p,q\\ge 0}v_{p,q}a^p b^q$ with finitely many nonzero $v_{p,q}\\in\\mathbb{C}^3$ and $\\|g(a,b)\\|_2=1$ on $\\mathbb{T}^2$. Its effective dimension is $\\dim_{\\mathbb{C}}\\operatorname{span}\\{v_{p,q}:p,q\\ge 0\\}$.",
+      "id": "normalized-analytic-state",
+      "lean_fragment": "def LaneveWolfQSP.PolyState := {g : Fin 3 → MvPolynomial (Fin 2) ℂ //\n  ∀ a b : ℂ, ‖a‖ = 1 → ‖b‖ = 1 →\n    ∑ i, ‖eval ![a, b] (g i)‖ ^ 2 = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb{T}=\\{z\\in\\mathbb{C}:|z|=1\\}$. A polynomial state is a vector $g(a,b)=\\sum_{p,q\\ge 0}v_{p,q}a^p b^q$ with finitely many nonzero $v_{p,q}\\in\\mathbb{C}^3$ and $\\|g(a,b)\\|_2=1$ on $\\mathbb{T}^2$. Its effective dimension is $\\dim_{\\mathbb{C}}\\operatorname{span}\\{v_{p,q}:p,q\\ge 0\\}$.",
+      "id": "effective-dimension",
+      "lean_fragment": "noncomputable def LaneveWolfQSP.effDim (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ :=\n  Module.finrank ℂ (Submodule.span ℂ (Set.range fun s => fun i => (g i).coeff s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Protocol C uses $\\widetilde W(a,b)=\\operatorname{diag}(1,a,b)$ and signal-independent processing matrices $A_i\\in SU(3)$. The state after $j$ steps is $g_j=A_j\\widetilde W\\cdots A_1\\widetilde Wg_0$. Each step preserves the norm on $\\mathbb{T}^2$. The empty product is the identity.",
+      "id": "protocol-signal-and-processing",
+      "lean_fragment": "noncomputable def LaneveWolfQSP.signalStep (g : Fin 3 → MvPolynomial (Fin 2) ℂ) :\n    Fin 3 → MvPolynomial (Fin 2) ℂ := ![g 0, X 0 * g 1, X 1 * g 2]\n\n/-- State after the first j signal and processing pairs. -/\nnoncomputable def LaneveWolfQSP.stage {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ → Fin 3 → MvPolynomial (Fin 2) ℂ :=\n  Nat.rec (motive := fun _ => Fin 3 → MvPolynomial (Fin 2) ℂ) g\n    (fun j previous => if hj : j < m then\n      fun i => ∑ l, C ((A ⟨j, hj⟩).val i l) * LaneveWolfQSP.signalStep previous l\n    else previous)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider any finite segment $T(a,b)=A_m\\widetilde W\\cdots A_1\\widetilde W$ of Protocol C and any input polynomial state $g_0$. Suppose that the input $g_0$ and output $g_m=Tg_0$ have effective dimension at most $2$, and that each intermediate state $g_j$ with $0<j<m$ has effective dimension greater than $2$.",
+      "id": "ordered-segment",
+      "lean_fragment": "noncomputable def LaneveWolfQSP.transferPrefix {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (a b : ℂ) : ℕ → Matrix (Fin 3) (Fin 3) ℂ :=\n  Nat.rec (motive := fun _ => Matrix (Fin 3) (Fin 3) ℂ) 1\n    (fun j previous => if hj : j < m then\n      (A ⟨j, hj⟩).val * diagonal ![1, a, b] * previous\n    else previous)\n\n/-- The evaluated operator product, with the first step acting first. -/\nnoncomputable def LaneveWolfQSP.transfer {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (a b : ℂ) : Matrix (Fin 3) (Fin 3) ℂ := LaneveWolfQSP.transferPrefix A a b m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider any finite segment $T(a,b)=A_m\\widetilde W\\cdots A_1\\widetilde W$ of Protocol C and any input polynomial state $g_0$. Suppose that the input $g_0$ and output $g_m=Tg_0$ have effective dimension at most $2$, and that each intermediate state $g_j$ with $0<j<m$ has effective dimension greater than $2$.",
+      "id": "endpoint-dimensions",
+      "lean_fragment": "  ∀ (m : ℕ) (A : Fin m → specialUnitaryGroup (Fin 3) ℂ) (g : LaneveWolfQSP.PolyState),\n    LaneveWolfQSP.effDim g.val ≤ 2 →\n    LaneveWolfQSP.effDim (LaneveWolfQSP.stage A g.val m) ≤ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider any finite segment $T(a,b)=A_m\\widetilde W\\cdots A_1\\widetilde W$ of Protocol C and any input polynomial state $g_0$. Suppose that the input $g_0$ and output $g_m=Tg_0$ have effective dimension at most $2$, and that each intermediate state $g_j$ with $0<j<m$ has effective dimension greater than $2$.",
+      "id": "strict-interior-dimensions",
+      "lean_fragment": "    (∀ j, 0 < j → j < m → 2 < LaneveWolfQSP.effDim (LaneveWolfQSP.stage A g.val j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist fixed complex subspaces $H,H^\\prime\\subseteq\\mathbb{C}^3$ of the same dimension $d\\ge 2$, a fixed surjective linear isometry $U\\colon H\\to H^\\prime$ that has a matrix in $SU(d)$ in some orthonormal bases of $H$ and $H^\\prime$, and integers $k,h\\ge 0$ satisfying the following identity?",
+      "id": "subspaces-and-exponents",
+      "lean_fragment": "    ∃ (H H' : Submodule ℂ (EuclideanSpace ℂ (Fin 3))) (U : H ≃ₗᵢ[ℂ] H') (k h : ℕ),\n      2 ≤ Module.finrank ℂ H ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist fixed complex subspaces $H,H^\\prime\\subseteq\\mathbb{C}^3$ of the same dimension $d\\ge 2$, a fixed surjective linear isometry $U\\colon H\\to H^\\prime$ that has a matrix in $SU(d)$ in some orthonormal bases of $H$ and $H^\\prime$, and integers $k,h\\ge 0$ satisfying the following identity?",
+      "id": "special-unitary-coordinates",
+      "lean_fragment": "def LaneveWolfQSP.HasSpecialUnitaryCoordinates\n    {H H' : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} (U : H ≃ₗᵢ[ℂ] H') : Prop :=\n  let d := Module.finrank ℂ H\n  ∃ (e : EuclideanSpace ℂ (Fin d) ≃ₗᵢ[ℂ] H)\n    (e' : EuclideanSpace ℂ (Fin d) ≃ₗᵢ[ℂ] H')\n    (M : specialUnitaryGroup (Fin d) ℂ),\n    ∀ y : EuclideanSpace ℂ (Fin d), U (e y) = e' (Matrix.toEuclideanLin M.val y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ T(a,b)x=a^k b^h Ux \\qquad\\text{for all } (a,b)\\in\\mathbb{T}^2,\\ x\\in H. $$",
+      "id": "uniform-operator-action",
+      "lean_fragment": "      LaneveWolfQSP.HasSpecialUnitaryCoordinates U ∧\n      ∀ a b : ℂ, ‖a‖ = 1 → ‖b‖ = 1 → ∀ x : H,\n        Matrix.toEuclideanLin (LaneveWolfQSP.transfer A a b) (x : EuclideanSpace ℂ (Fin 3)) =\n          (a ^ k * b ^ h) • (U x : EuclideanSpace ℂ (Fin 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7467d1b7f720e91a89b357ed8b9deb5170415f89",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the positive assertion in Conjecture 8 for the complete three-level analytic Protocol C segment, with explicit fixed subspaces and the special-unitary coordinate witness. The available solution adapter derives its negation from the fixed refutation of the permissive isometry formulation.",
+      "credit": "Lorenzo Laneve and Stefan Wolf posed Conjecture 8 in Section 4.1, page 8 of arXiv:2407.20823v2. The later refutation is TrureTuring's MultivariateQSPCollapseRefutation.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Laneve and Wolf proposed Conjecture 8 as a route to Conjecture 7. A monomial action on fixed subspaces would provide the structure sought to replace a three-level excursion by a two-dimensional evolution.",
+      "statement": "Consider any finite segment $T(a,b)=A_m\\widetilde W\\cdots A_1\\widetilde W$ of Protocol C and any input polynomial state $g_0$. Suppose that the input $g_0$ and output $g_m=Tg_0$ have effective dimension at most $2$, and that each intermediate state $g_j$ with $0<j<m$ has effective dimension greater than $2$.\n\nMust there exist fixed complex subspaces $H,H^\\prime\\subseteq\\mathbb{C}^3$ of the same dimension $d\\ge 2$, a fixed surjective linear isometry $U\\colon H\\to H^\\prime$ that has a matrix in $SU(d)$ in some orthonormal bases of $H$ and $H^\\prime$, and integers $k,h\\ge 0$ satisfying the following identity?\n$$ T(a,b)x=a^k b^h Ux \\qquad\\text{for all } (a,b)\\in\\mathbb{T}^2,\\ x\\in H. $$",
+      "title": "Laneve–Wolf Conjecture 8 on dimension collapse in multivariate quantum signal processing"
+    },
+    "zh": {
+      "contribution": "冻结目标登记猜想 8 的正向断言，明确有限协议片段、有效维数、固定子空间、特殊酉坐标及全称作用等式。现有解答适配器引用固定上游的较宽松等距映射版本的反证，得到冻结目标的否定。",
+      "credit": "猜想由 Lorenzo Laneve 与 Stefan Wolf 提出，出处是 arXiv:2407.20823v2 第 8 页 §4.1。后续否证引用 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 中的 MultivariateQSPCollapseRefutation.result。",
+      "motivation": "Laneve 与 Wolf 把猜想 8 作为通向猜想 7 的一步。固定子空间上的单项式作用是论文设想用二维演化替代三维演化片段时所需的结构。",
+      "statement": "任取协议 C 的有限片段 $T(a,b)=A_m\\widetilde W\\cdots A_1\\widetilde W$ 和输入多项式态 $g_0$。设输入 $g_0$ 与输出 $g_m=Tg_0$ 的有效维数都不超过 $2$，且对每个 $0<j<m$，中间态 $g_j$ 的有效维数都大于 $2$。\n\n是否必存在与信号无关的复子空间 $H,H^\\prime\\subseteq\\mathbb{C}^3$，二者具有相同的维数 $d\\ge 2$，以及与信号无关的线性等距同构 $U\\colon H\\to H^\\prime$ 和非负整数 $k,h$，使得 $U$ 在两子空间各选取一组正交归一基后的矩阵属于 $SU(d)$，并满足下式？\n$$ T(a,b)x=a^k b^h Ux \\qquad\\text{对所有 } (a,b)\\in\\mathbb{T}^2,\\ x\\in H\\text{ 成立。} $$",
+      "title": "Laneve–Wolf 多变量量子信号处理维数坍缩猜想（猜想 8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003729-32B8-LaneveWolfQSPDimensionCollapse",
+  "review_scope": {
+    "boundary_cases": "Effective dimension one is allowed at the endpoints, with equal endpoint and interior conventions in both languages. Zero exponents are allowed. An empty product is the identity, and the strict interior index condition is vacuous at lengths zero and one.",
+    "correspondence": {
+      "conclusion": "There exist fixed complex subspaces of equal dimension at least two, a fixed linear isometry equivalence with special unitary coordinates and nonnegative exponents. The monomial action identity holds for every torus pair and every source vector.",
+      "correspondence": "wishpool_target_prop orders the universal segment and input, three dimension premises, existential witnesses and universal action as in the printed Conjecture 8. The polynomial recursion and evaluated transfer give the same ordered sequence.",
+      "definitions": "Three components in the analytic polynomial ring are normalized on the two-variable unit torus. Effective dimension is the complex span dimension of their vector coefficients. The signal and fixed processing matrices are multiplied in the indicated order.",
+      "hypotheses": "Input and output effective dimensions are at most two, and every state strictly between the endpoints has effective dimension greater than two.",
+      "reviewer": "site-review-cumMrIBaTEfWZpjljTIrJ8_6bddT_mKeNAdMHm0-iA0",
+      "scope": "The registered proposition is Conjecture 8 for arbitrary polynomial input states to the indicated Protocol C segment. Conjecture 7 and the later research questions are distinct source coordinates.",
+      "source_statement": "arXiv:2407.20823v2, Section 4.1, printed page 8, Conjecture 8. Its analytic conventions are in Section 1.1 and Definition 1, with Protocol C and Definition 6 on page 7."
+    },
+    "dependencies": "The statement uses Mathlib polynomial, finite rank, special unitary matrix and Euclidean isometry definitions. The frozen repair adds the noncomputable declaration modifier to effDim. The solution imports the fixed TrureTuring module at its declared revision.",
+    "domains": "The signal domain is the product of two complex unit circles. Polynomial coefficients and subspaces are complex, the ambient space has three coordinates, and indices and monomial exponents are natural numbers.",
+    "nonvacuity": "The fixed upstream result instantiates the three dimension premises by a normalized input and a two-pair segment whose effective dimensions are two, three and two. The geometric witnesses are then required to act on a nonzero subspace of dimension at least two.",
+    "preparer": "site-publication-7467d1b7f720e91a89b357ed8b9deb5170415f89",
+    "reviewer": "site-review-cumMrIBaTEfWZpjljTIrJ8_6bddT_mKeNAdMHm0-iA0",
+    "source_sha256": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a",
+    "target_digest": "b4027e2ddd491fc20f92ea608bb1a6d27db83e0589a36390c11a5363b76bd93c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lorenzo Laneve",
+      "Stefan Wolf"
+    ],
+    "locator": "§4.1, p. 8, Conjecture 8. Its proposed role in Conjecture 7 is discussed on pp. 8–9.",
+    "path": "README.md",
+    "prior_credit": "Laneve and Wolf posed Conjecture 8 in §4.1 as a proposed step toward Conjecture 7. The fixed TrureTuring declaration refutes Conjecture 8 using two steps of Protocol C. It rules out a monomial times any fixed linear isometry on a subspace of dimension at least two. A map with a special unitary matrix in orthonormal bases is such an isometry.",
+    "revision": "7467d1b7f720e91a89b357ed8b9deb5170415f89",
+    "sha256": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a"
+  },
+  "source_digest": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a",
+  "sources": {
+    "README.md": {
+      "sha256": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Eval\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Normed.Operator.LinearIsometry\nimport Mathlib.LinearAlgebra.UnitaryGroup\nimport Mathlib.LinearAlgebra.Eigenspace.Matrix\n\nopen MvPolynomial Matrix\nopen scoped BigOperators\n\n/-- Analytic polynomial states of unit Euclidean norm on the two-variable torus. -/\ndef LaneveWolfQSP.PolyState := {g : Fin 3 → MvPolynomial (Fin 2) ℂ //\n  ∀ a b : ℂ, ‖a‖ = 1 → ‖b‖ = 1 →\n    ∑ i, ‖eval ![a, b] (g i)‖ ^ 2 = 1}\n\n/-- Dimension of the complex span of the coefficient vectors. -/\nnoncomputable def LaneveWolfQSP.effDim (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ :=\n  Module.finrank ℂ (Submodule.span ℂ (Set.range fun s => fun i => (g i).coeff s))\n\nnoncomputable def LaneveWolfQSP.signalStep (g : Fin 3 → MvPolynomial (Fin 2) ℂ) :\n    Fin 3 → MvPolynomial (Fin 2) ℂ := ![g 0, X 0 * g 1, X 1 * g 2]\n\n/-- State after the first j signal and processing pairs. -/\nnoncomputable def LaneveWolfQSP.stage {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (g : Fin 3 → MvPolynomial (Fin 2) ℂ) : ℕ → Fin 3 → MvPolynomial (Fin 2) ℂ :=\n  Nat.rec (motive := fun _ => Fin 3 → MvPolynomial (Fin 2) ℂ) g\n    (fun j previous => if hj : j < m then\n      fun i => ∑ l, C ((A ⟨j, hj⟩).val i l) * LaneveWolfQSP.signalStep previous l\n    else previous)\n\nnoncomputable def LaneveWolfQSP.transferPrefix {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (a b : ℂ) : ℕ → Matrix (Fin 3) (Fin 3) ℂ :=\n  Nat.rec (motive := fun _ => Matrix (Fin 3) (Fin 3) ℂ) 1\n    (fun j previous => if hj : j < m then\n      (A ⟨j, hj⟩).val * diagonal ![1, a, b] * previous\n    else previous)\n\n/-- The evaluated operator product, with the first step acting first. -/\nnoncomputable def LaneveWolfQSP.transfer {m : ℕ}\n    (A : Fin m → specialUnitaryGroup (Fin 3) ℂ)\n    (a b : ℂ) : Matrix (Fin 3) (Fin 3) ℂ := LaneveWolfQSP.transferPrefix A a b m\n\n/-- U has a matrix in SU(d) in orthonormal coordinates on the two subspaces. -/\ndef LaneveWolfQSP.HasSpecialUnitaryCoordinates\n    {H H' : Submodule ℂ (EuclideanSpace ℂ (Fin 3))} (U : H ≃ₗᵢ[ℂ] H') : Prop :=\n  let d := Module.finrank ℂ H\n  ∃ (e : EuclideanSpace ℂ (Fin d) ≃ₗᵢ[ℂ] H)\n    (e' : EuclideanSpace ℂ (Fin d) ≃ₗᵢ[ℂ] H')\n    (M : specialUnitaryGroup (Fin d) ℂ),\n    ∀ y : EuclideanSpace ℂ (Fin d), U (e y) = e' (Matrix.toEuclideanLin M.val y)\n\n/-- Laneve and Wolf's Conjecture 8 on Protocol C. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (A : Fin m → specialUnitaryGroup (Fin 3) ℂ) (g : LaneveWolfQSP.PolyState),\n    LaneveWolfQSP.effDim g.val ≤ 2 →\n    LaneveWolfQSP.effDim (LaneveWolfQSP.stage A g.val m) ≤ 2 →\n    (∀ j, 0 < j → j < m → 2 < LaneveWolfQSP.effDim (LaneveWolfQSP.stage A g.val j)) →\n    ∃ (H H' : Submodule ℂ (EuclideanSpace ℂ (Fin 3))) (U : H ≃ₗᵢ[ℂ] H') (k h : ℕ),\n      2 ≤ Module.finrank ℂ H ∧\n      LaneveWolfQSP.HasSpecialUnitaryCoordinates U ∧\n      ∀ a b : ℂ, ‖a‖ = 1 → ‖b‖ = 1 → ∀ x : H,\n        Matrix.toEuclideanLin (LaneveWolfQSP.transfer A a b) (x : EuclideanSpace ℂ (Fin 3)) =\n          (a ^ k * b ^ h) • (U x : EuclideanSpace ℂ (Fin 3))\n",
+    "state": "preparing",
+    "target_digest": "b4027e2ddd491fc20f92ea608bb1a6d27db83e0589a36390c11a5363b76bd93c"
+  },
+  "target_id": "proposition"
+}

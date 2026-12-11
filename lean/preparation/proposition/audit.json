@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero exponents and vanishing individual components are allowed. The all-zero polynomial vector violates the unit-norm condition.",
+      "clause": "normalized-analytic-state",
+      "conclusion": "The sum of the three squared moduli equals one exactly when the Euclidean norm equals one, as in the frozen definition of a polynomial state.",
+      "definitions": "Fin 3 indexes three complex components. MvPolynomial (Fin 2) encodes finite support in two nonnegative exponents, and eval ![a, b] evaluates in the displayed variable order.",
+      "dependencies": "The definition uses Mathlib multivariate polynomials, complex norms and finite sums. The unit-circle restriction follows the paper's Section 1.1.",
+      "hypotheses": "PolyState packages normalization for the input on the whole torus. Each subsequent signal matrix and each processing matrix is unitary at such a pair, preserving normalization.",
+      "nonvacuity": "For example, a constant first standard basis vector is a unit polynomial state on the whole torus. The fixed upstream witness is also normalized.",
+      "quantifiers": "For every complex pair with both moduli one, evaluation of all three components of each allowed input has squared Euclidean norm one.",
+      "scope_and_credit": "Laneve and Wolf define a polynomial state in Definition 1, page 3. Protocol C specializes the ambient dimension to three and the signal count to two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outside the finite support, coefficient vectors are zero and add nothing to their span. A unit-norm state in this space has effective dimension between one and three.",
+      "clause": "effective-dimension",
+      "conclusion": "The resulting number is the dimension of the span of coefficient vectors, which is the definition used in the two endpoint bounds and the strict interior bound.",
+      "definitions": "At multidegree s the vector has i-th coordinate (g i).coeff s. Module.finrank of its complex span is the effective dimension of the entire state.",
+      "dependencies": "Module.finrank and Submodule.span give the finite complex dimension in a three-coordinate space. The source correction marks the definition noncomputable for code generation.",
+      "hypotheses": "The same dimension function is applied to the input, final stage and all strict intermediate stages of the selected segment.",
+      "nonvacuity": "A constant unit vector has a single nonzero coefficient vector and effective dimension one. The fixed upstream declaration uses examples of dimensions two and three.",
+      "quantifiers": "Set.range takes the coefficient vector for every exponent multidegree of the polynomial state. The span is over the complex numbers.",
+      "scope_and_credit": "Definition 6 on page 7 is due to Laneve and Wolf. The coefficient-span definition fixes the paper's meaning of effective dimension for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first component is unchanged by the signal. Values a=1 or b=1 are included and give a trivial signal action on the respective component.",
+      "clause": "protocol-signal-and-processing",
+      "conclusion": "Stage recursion applies signalStep to the previous state and then uses the rows of A_i in the sum, implementing the specified signal-then-processing pair.",
+      "definitions": "The signal multiplies the last two components by variables zero and one of the polynomial ring, giving the evaluated diagonal (1,a,b). The C constructor lifts constant matrix entries.",
+      "dependencies": "Stage uses signalStep, constant embedding C and the Mathlib special unitary group. Cycle matrices in the upstream witness obey the same membership requirement.",
+      "hypotheses": "The processing matrices belong to SU(3) and depend only on their sequence index. The two independent signal variables range over the unit circle.",
+      "nonvacuity": "The identity matrix belongs to SU(3), so every finite length admits a sequence of processing matrices.",
+      "quantifiers": "For every finite chosen sequence, each A_i is a fixed three-dimensional special unitary matrix applied after the corresponding signal operation.",
+      "scope_and_credit": "Protocol C on page 7 of Laneve and Wolf defines this diagonal and the special-unitary processing matrices for the three-level protocol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length prefix is the identity. Stage indexing starts at zero, and only prefixes through m contribute to the assertion.",
+      "clause": "ordered-segment",
+      "conclusion": "The rightmost signal acts first, and transfer A a b is the operator that carries the evaluation of g_0 to the evaluation of g_m.",
+      "definitions": "transferPrefix starts from the identity. Each step left-multiplies the previous product by A_{j+1} and the signal diagonal in that order, and transfer selects the prefix of length m.",
+      "dependencies": "The operator is built from matrix products and the evaluated signal diagonal. The separate polynomial stage recursion applies the same ordered factors.",
+      "hypotheses": "The segment begins at its given input state, which is named g_0. The hypothesis allows a polynomial state at that location, as does Conjecture 8.",
+      "nonvacuity": "For m=2 the prefix is the ordered product A_2 W A_1 W. That length is realized by the fixed upstream counterexample.",
+      "quantifiers": "The target ranges over every length m and every sequence A of that length, with the initial polynomial state chosen independently before any signal evaluation.",
+      "scope_and_credit": "Conjecture 8 on page 8 specifies a segment between two polynomial states. The full Protocol C initialization with A_0 applied to the first basis vector belongs to the surrounding protocol description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Effective dimension one is included at either endpoint. With zero pairs the two endpoint tests coincide.",
+      "clause": "endpoint-dimensions",
+      "conclusion": "The same input and output singled out by the two upper bounds are linked by the specified segment, and the conclusion concerns that segment as an operator.",
+      "definitions": "g.val is the input polynomial vector and stage A g.val m is the output g_m after all m signal and processing pairs.",
+      "dependencies": "The endpoint bounds use effDim and stage together with the PolyState input normalization. They add no separate assumption on total polynomial degree.",
+      "hypotheses": "Both effective dimensions are at most two. Neither endpoint is required to have effective dimension exactly two.",
+      "nonvacuity": "The fixed upstream two-pair witness satisfies both endpoint bounds, as shown by its applications of initial_dimension and final_dimension.",
+      "quantifiers": "For every m, sequence A and normalized input g, the first two implications require the stated bound separately for that input and its resulting output.",
+      "scope_and_credit": "These are the two endpoint assumptions in Laneve and Wolf's Conjecture 8 on page 8. The source uses weak inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 or m=1 the set of strict interior indices is empty. The frozen target follows the printed assumption with no extra lower bound on m.",
+      "clause": "strict-interior-dimensions",
+      "conclusion": "A segment qualifies only with both endpoint upper bounds and the uniform strict interior lower bound. The endpoints are excluded from the latter.",
+      "definitions": "The strict inequalities select the intermediate stage indices. At each such index stage has already applied exactly j signal and processing pairs.",
+      "dependencies": "The index guards are natural number comparisons. The same stage and effDim definitions are used for endpoints and intermediate states.",
+      "hypotheses": "All strict interior stages meet the bound 2 < effDim. In the three-coordinate space this means their effective dimension is three.",
+      "nonvacuity": "At m=2, j=1 is the only strict interior stage. The fixed upstream result uses a polynomial state of effective dimension three at that stage.",
+      "quantifiers": "For all natural j satisfying both 0 < j and j < m, the state after j complete pairs must have effective dimension greater than two.",
+      "scope_and_credit": "This formalizes the phrase any intermediate state has effective dimension greater than two in Conjecture 8, using the complete pairs written in that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common dimension can be two or three, and zero is allowed for either exponent. Source and destination subspaces can coincide.",
+      "clause": "subspaces-and-exponents",
+      "conclusion": "The operator claim requires a single fixed choice of H, H', U, k and h, with nonnegative integer exponents k and h used on all torus evaluations.",
+      "definitions": "H and H' are complex submodules of EuclideanSpace over Fin 3. A linear isometry equivalence identifies their dimensions and is a surjective isometry.",
+      "dependencies": "The witness types use Mathlib complex submodules, linear isometry equivalences, natural numbers and the finite rank of the source.",
+      "hypotheses": "The witnesses must satisfy the lower bound two on dim H. Because U is a linear equivalence, the same dimension bound holds for H'.",
+      "nonvacuity": "Complex two-dimensional subspaces exist in the ambient space, and an identity isometry between two copies of the same subspace meets the geometric and dimensional conditions.",
+      "quantifiers": "For each segment with its input and all three dimension hypotheses, the two subspaces, map and pair of natural exponents are chosen before the signal pair and the test vector.",
+      "scope_and_credit": "Laneve and Wolf ask for a pair H to H' of dimension d at least two and exponents in the natural numbers in Conjecture 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two bases are selected existentially, as stated in the frozen manuscript. The coordinate condition allows the identity when source and destination use the same basis.",
+      "clause": "special-unitary-coordinates",
+      "conclusion": "The equality U (e y) = e' (Matrix.toEuclideanLin M.val y) is the assertion that the matrix of the fixed map in the chosen coordinates lies in SU(d).",
+      "definitions": "The coordinate domain has dimension finrank of H. Its two surjective linear isometries give orthonormal coordinates on H and H', and M belongs to SU(d).",
+      "dependencies": "The encoding uses Mathlib Euclidean spaces, linear isometry equivalences and the special unitary group. The fixed proof adapter projects away this coordinate witness.",
+      "hypotheses": "U first has the type H ≃ₗᵢ[ℂ] H'. The conclusion additionally records HasSpecialUnitaryCoordinates U using some such orthonormal bases.",
+      "nonvacuity": "For an identity isometry on a two-dimensional subspace, taking identical orthonormal coordinates on both sides gives the identity matrix, which lies in SU(2).",
+      "quantifiers": "For a fixed U, there exist orthonormal coordinate maps e and e' and a special unitary matrix M such that the coordinate identity holds for every y.",
+      "scope_and_credit": "The SU(d) requirement comes from Laneve and Wolf. The TrureTuring result refutes the permissive claim allowing every fixed linear isometry of the required dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair (1,1) and the zero vector are included. Since a and b have modulus one, their monomial has modulus one even if an exponent is zero.",
+      "clause": "uniform-operator-action",
+      "conclusion": "The product acts on H as exactly the scalar monomial a^k b^h times U for all allowed signals and vectors, expressing an operator restriction from H into H'.",
+      "definitions": "Matrix.toEuclideanLin evaluates the transfer as an operator on the ambient Euclidean space. Coercions include x and U x into that space, where scalar multiplication by a^k b^h is defined.",
+      "dependencies": "The action uses transfer, Matrix.toEuclideanLin and the complex vector space structure. The upstream claim uses the same action identity and quantifier order.",
+      "hypotheses": "Only torus signals and vectors of the source subspace are tested. The chosen subspaces, isometry and exponents are all outside these quantifiers.",
+      "nonvacuity": "The dimension bound forces H to contain nonzero vectors, and the torus contains many signal pairs. The fixed result uses two allowed pairs.",
+      "quantifiers": "After all existential witnesses are fixed, for every a and b of modulus one and every vector x in H the displayed equality must hold.",
+      "scope_and_credit": "This is the final operator-action claim in Conjecture 8. TrureTuring supplies the later disproof. Conjecture 7 asks for a distinct protocol conversion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d5fc04536c69ea08754acad2e4f44bb222725fa372fe55d85195da259f55254",
+  "repository": "lean4human/L4H-20261210-003729-32B8-LaneveWolfQSPDimensionCollapse",
+  "reviewer_operation": "site-review-cumMrIBaTEfWZpjljTIrJ8_6bddT_mKeNAdMHm0-iA0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the analytic normalized input, coefficient-span dimension, the Protocol C signal and fixed processing pairs, their ordered finite product, both endpoint bounds, the strict interior bound and all conclusion witnesses. It verifies the coordinate condition and the equality for every torus pair and every source-subspace vector. Conjecture 8 is registered as posed in Section 4.1 of the frozen paper. The later fixed TrureTuring declaration refutes a consequence of that proposition.",
+  "source_digest": "d5a14aa0b6d6eeaa715fb9fd2d234b7249f6a33e57676e07e82159ecce38e20a",
+  "target_id": "proposition"
+}
